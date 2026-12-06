@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THE SARDAR HUB</title>
+<title>THE SARDAR HUB - Premium Fashion</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#f7f2e7}
@@ -21,9 +21,9 @@ body{background:#f7f2e7}
 .whatsapp{position:fixed;bottom:75px;right:15px;background:#25D366;color:white;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:99;text-decoration:none}
 .bottomnav{position:fixed;bottom:0;left:0;right:0;background:#111;color:white;display:flex;justify-content:space-around;padding:12px;z-index:30}
 .bottomnav div{text-align:center;font-size:11px;cursor:pointer}
-.sidemenu{display:none;position:fixed;top:0;left:0;bottom:0;width:280px;background:white;z-index:200;box-shadow:5px 0 20px rgba(0,0,0,0.3);padding:20px}
+.sidemenu{display:none;position:fixed;top:0;left:0;bottom:0;width:280px;background:white;z-index:200;padding:20px}
 .sidemenu h2{color:#111}.sidemenu h2 span{color:#C9A227}
-.sidemenu a{display:block;padding:14px 0;border-bottom:1px solid #eee;text-decoration:none;color:#111;font-weight:bold;font-size:15px}
+.sidemenu a{display:block;padding:14px 0;border-bottom:1px solid #eee;text-decoration:none;color:#111;font-weight:bold}
 .sidemenu .close{position:absolute;top:10px;right:15px;font-size:22px;cursor:pointer}
 .overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:150}
 .popup{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:white;z-index:100;padding:20px;overflow-y:auto}
@@ -89,7 +89,6 @@ body{background:#f7f2e7}
 <div class="popup" id="customerPopup">
 <div onclick="closePopup('customerPopup')">← Back</div>
 <h2 style="margin-top:15px">📝 Customer Details</h2>
-<p style="color:#666;font-size:14px">Order karne ke liye ye bharo.</p>
 <input id="custName" placeholder="Full Name *">
 <input id="custPhone" placeholder="Mobile Number *">
 <select id="custPay"><option>Cash on Delivery (COD)</option><option>UPI / PhonePe / GPay</option></select>
@@ -103,9 +102,9 @@ body{background:#f7f2e7}
 
 <script>
 let products=[
-{name:"Green-White Polo T-Shirt",cat:"shirt",img:"shirt.jpg",old:1599,price:799,off:"50% OFF",desc:"Premium polo t-shirt, summer ke liye best. 100% Cotton, Regular Fit. Machine Wash Cold."},
+{name:"Green-White Polo T-Shirt",cat:"shirt",img:"shirt.jpg",old:1599,price:799,off:"50% OFF",desc:"Premium polo t-shirt, summer ke liye best. 100% Cotton, Regular Fit."},
 {name:"Purple Formal Shirt",cat:"shirt",img:"shirt.jpg",old:1999,price:999,off:"50% OFF",desc:"Party aur office ke liye perfect formal shirt. Cotton Blend, Slim Fit."},
-{name:"Brown Suede Jacket Combo",cat:"jacket",img:"jacket.jpg",old:4999,price:2499,off:"50% OFF",desc:"Winter ka king combo. Jacket + Sweater dono milega. Suede + Wool, Garam aur Stylish."},
+{name:"Brown Suede Jacket Combo",cat:"jacket",img:"jacket.jpg",old:4999,price:2499,off:"50% OFF",desc:"Winter ka king combo. Jacket + Sweater dono milega. Suede + Wool."},
 {name:"Beige Zip Sweater Combo",cat:"jacket",img:"jacket.jpg",old:3999,price:1999,off:"50% OFF",desc:"Beige colour ka premium zip sweater. Wool Blend, Regular Fit."},
 {name:"Cream Straight Fit Pant",cat:"bottom",img:"pant.jpg",old:2199,price:1099,off:"50% OFF",desc:"Cream colour ki premium pant. Cotton Flex, Straight Fit."},
 {name:"Blue Slim Fit Jeans",cat:"bottom",img:"pant.jpg",old:2399,price:1199,off:"50% OFF",desc:"Dark blue jeans, stretchable fabric. Denim Stretch, Slim Fit."},
