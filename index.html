@@ -4,59 +4,107 @@
     <title>The Sardar Hub - Wear Your Pride</title>
     <style>
         body { background-color: white; color: black; font-family: Arial; text-align: center; margin: 0; }
-        .nav { background-color: white; color: black; padding: 15px; font-weight: bold; font-size: 20px; font-weight:bold; }
-        h1 { color: #FFD700; font-size: 45px; margin-top: 40px; }
-        p { font-size: 18px; color: black; }
-        .btn { background-color: #FFD700; color: black; padding: 15px 30px; font-size: 18px; font-weight: bold; border: none; cursor: pointer; border-radius: 8px; }
-        .whatsapp-btn { background-color: #25D366; color: white; padding: 15px 30px; font-size: 18px; font-weight: bold; border: none; cursor: pointer; border-radius: 8px; }
-        .products { display: flex; justify-content: center; gap: 20px; margin: 40px 20px; flex-wrap: wrap; }
-        .card { background-color: white; padding: 20px; border-radius: 12px; width: 220px; border: 1px solid #FFD700; }
-        .card h3 { color: #FFD700; }
+        .nav { background-color: white; color: black; padding: 12px; font-weight: bold; font-size: 20px; border-bottom: 2px solid #FFD700; }
+        h1 { color: black; font-size: 40px; margin-top: 30px; }
+        h1 span { color: #FFD700; }
+        p { font-size: 18px; color: #333; }
+        .btn { background-color: #FFD700; color: black; padding: 12px 25px; font-size: 16px; font-weight: bold; border: none; cursor: pointer; border-radius: 8px; }
+        .section-title { font-size: 28px; margin-top: 50px; color: black; border-left: 6px solid #FFD700; display: inline-block; padding-left: 12px; }
+        .products { display: flex; justify-content: center; gap: 20px; margin: 25px 20px; flex-wrap: wrap; }
+        .card { background-color: white; padding: 15px; border-radius: 12px; width: 220px; border: 1px solid #ddd; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .card img { width: 100%; border-radius: 10px; height: 220px; object-fit: cover; }
+        .card h3 { color: black; margin: 10px 0 5px 0; }
         .price { color: black; font-weight: bold; font-size: 20px; }
     </style>
 </head>
 <body>
-    <img src="logo.jpg" style="height:55px; width:55px; object-fit:cover; border-radius:50%; vertical-align:middle; margin-right:8px; border:2px solid #FFD700;"> THE SARDAR HUB
-    <img src="banner.jpg" style="width:100%; display:block; border-bottom:3px solid #FFD700;">
-    <h1>Wear Your Pride.</h1>
-    <p>Premium Streetwear from Moga, Punjab. Made for Sardars, Worn by Kings.</p>
-    <button class="btn" onclick="showMessage()">Shop New Collection</button>
+    <div class="nav">
+        <img src="logo.jpg" style="height:48px; width:48px; object-fit:cover; border-radius:50%; vertical-align:middle; margin-right:8px; border:2px solid #FFD700;">
+        THE SARDAR HUB
+    </div>
 
+    <img src="banner.jpg" style="width:100%; max-height:350px; object-fit:cover;">
+
+    <h1>Wear Your <span>Pride.</span></h1>
+    <p>Premium Streetwear from Punjab. Made for Sardars, Worn by Kings.</p>
+
+    <!-- SECTION 1 -->
+    <h2 class="section-title">1. Jackets & Hoodies</h2>
     <div class="products">
         <div class="card">
-            <h3>👕 Sardar Oversized Tee</h3>
-            <p>100% Cotton | Black & Yellow</p>
-            <p class="price">₹799</p>
-            <button class="btn" onclick="buyNow('Oversized Tee - Rs 799')">Buy Now</button>
+            <img src="combo1.jpg">
+            <h3>Black Bomber Jacket</h3>
+            <p>Premium | Winter Special</p>
+            <p class="price">₹1,999</p>
+            <button class="btn">Buy Now</button>
         </div>
         <div class="card">
-            <h3>🧥 Pride Hoodie</h3>
+            <img src="combo1.jpg">
+            <h3>Pride Hoodie</h3>
             <p>Warm | Premium Quality</p>
             <p class="price">₹1,499</p>
-            <button class="btn" onclick="buyNow('Pride Hoodie - Rs 1499')">Buy Now</button>
-        </div>
-        <div class="card">
-            <h3>🧢 Singh Cap</h3>
-            <p>Stylish | Everyday Wear</p>
-            <p class="price">₹499</p>
-            <button class="btn" onclick="buyNow('Singh Cap - Rs 499')">Buy Now</button>
+            <button class="btn">Buy Now</button>
         </div>
     </div>
 
-    <p>📍 Moga, Punjab</p>
-    <a href="https://wa.me/919592858435?text=Hi!%20I%20want%20to%20order%20from%20The%20Sardar%20Hub" target="_blank">
-        <button class="whatsapp-btn">💬 Order on WhatsApp</button>
-    </a>
-    <br><br>
+    <!-- SECTION 2 -->
+    <h2 class="section-title">2. T-Shirts</h2>
+    <div class="products">
+        <div class="card">
+            <img src="combo1.jpg">
+            <h3>Sardar Oversized Tee</h3>
+            <p>100% Cotton | Black & Gold</p>
+            <p class="price">₹799</p>
+            <button class="btn">Buy Now</button>
+        </div>
+        <div class="card">
+            <img src="combo1.jpg">
+            <h3>Essential Grey Tee</h3>
+            <p>Daily Wear | Soft Cotton</p>
+            <p class="price">₹599</p>
+            <button class="btn">Buy Now</button>
+        </div>
+    </div>
 
-<script>
-    function showMessage() {
-        alert("Welcome to The Sardar Hub! New Collection Coming Soon!");
-    }
-    function buyNow(product) {
-        let msg = "Hi! I want to order: " + product + " from The Sardar Hub";
-        window.open("https://wa.me/919592858435?text=" + encodeURIComponent(msg), "_blank");
-    }
-</script>
+    <!-- SECTION 3 -->
+    <h2 class="section-title">3. Bottoms</h2>
+    <div class="products">
+        <div class="card">
+            <img src="combo1.jpg">
+            <h3>Beige Chinos</h3>
+            <p>Slim Fit | Comfort</p>
+            <p class="price">₹1,199</p>
+            <button class="btn">Buy Now</button>
+        </div>
+        <div class="card">
+            <img src="combo1.jpg">
+            <h3>Black Cargo Pant</h3>
+            <p>Street Style | 6 Pockets</p>
+            <p class="price">₹1,299</p>
+            <button class="btn">Buy Now</button>
+        </div>
+    </div>
+
+    <!-- SECTION 4 -->
+    <h2 class="section-title">4. Accessories</h2>
+    <div class="products">
+        <div class="card">
+            <img src="combo1.jpg">
+            <h3>Singh Cap</h3>
+            <p>Stylish | Everyday Wear</p>
+            <p class="price">₹499</p>
+            <button class="btn">Buy Now</button>
+        </div>
+        <div class="card">
+            <img src="combo1.jpg">
+            <h3>Premium Watch + Belt</h3>
+            <p>Combo | Classy Look</p>
+            <p class="price">₹999</p>
+            <button class="btn">Buy Now</button>
+        </div>
+    </div>
+
+    <p style="margin:40px 0;">📍 Ludhiana, Punjab | 📱 Order on WhatsApp</p>
+
 </body>
 </html>
