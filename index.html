@@ -3,106 +3,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Sardar Hub - Premium Menswear</title>
+<title>THE SARDAR HUB</title>
 <style>
-body{margin:0;font-family:Arial;background:#f5f5f5}
-.header{background:#111;color:white;padding:15px;text-align:center}
-.header h1{margin:0;font-size:26px}
-.header p{margin:5px 0 0;color:#ccc}
-.banner{width:100%}
-.section-title{text-align:center;margin:30px 0 10px;font-size:22px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:10px}
-.card{background:white;padding:12px;border-radius:12px;text-align:center}
-.card img{width:100%;height:220px;object-fit:cover;border-radius:10px}
-.card h3{margin:10px 0 5px;font-size:16px}
-.card p{margin:5px 0;color:#111;font-weight:bold}
-.btn{background:#25D366;color:white;padding:10px 18px;border-radius:8px;text-decoration:none;display:inline-block;font-weight:bold;margin-top:5px}
-.footer{background:#111;color:white;text-align:center;padding:20px;margin-top:30px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+.topbar{background:#111;color:white;text-align:center;padding:8px;font-size:12px;letter-spacing:1px}
+.header{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;background:white;position:sticky;top:0;z-index:10;border-bottom:1px solid #eee}
+.header b{font-size:20px;letter-spacing:2px}
+.header span{font-size:20px}
+.filterbar{display:flex;justify-content:space-between;padding:12px 15px;font-size:13px;border-bottom:1px solid #eee;background:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{background:white;cursor:pointer}
+.card img{width:100%;height:280px;object-fit:cover}
+.card h4{font-size:14px;font-weight:400;margin:8px 0 2px;line-height:18px}
+.price{font-size:14px}
+.old{color:#999;text-decoration:line-through;font-size:12px}
+.off{color:#d00;font-size:12px}
+.colors{display:flex;gap:5px;margin:6px 0}
+.dot{width:18px;height:18px;border:1px solid #000}
+.whatsapp{position:fixed;bottom:80px;right:15px;background:#2f5bff;color:white;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:99;text-decoration:none}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #eee;z-index:10}
+.bottomnav span{font-size:12px;text-align:center}
+.detail{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:white;z-index:100;overflow-y:auto;padding-bottom:80px}
+.detail img{width:100%;height:450px;object-fit:cover}
+.detail-body{padding:15px}
+.qty{display:flex;align-items:center;border:1px solid #000;width:110px;margin:15px 0}
+.qty button{width:35px;height:40px;background:white;border:none;font-size:20px}
+.qty span{flex:1;text-align:center}
+.addcart{border:1px solid #000;background:white;padding:15px;text-align:center;width:100%;margin-bottom:10px;font-weight:bold;letter-spacing:1px}
+.buynow{background:#111;color:white;padding:15px;text-align:center;width:100%;font-weight:bold;letter-spacing:1px;border:none}
+.back{padding:12px;font-size:18px}
 </style>
 </head>
 <body>
 
+<div class="topbar">FREE SHIPPING ON ORDERS ABOVE ₹999</div>
+
 <div class="header">
-<h1>THE SARDAR HUB</h1>
-<p>Premium Menswear | Moga</p>
+<span>☰</span>
+<b>THE SARDAR HUB</b>
+<span>🔍 🛒 <span id="cartCount">0</span></span>
 </div>
 
-<img src="banner.jpg" class="banner">
+<div style="text-align:center;padding:10px;color:#555;font-size:14px;">Showing 6 Products</div>
 
-<h2 class="section-title">👕 T-SHIRTS & SHIRTS</h2>
-<div class="grid">
-
-<div class="card">
-<img src="tshirt.jpg">
-<h3>Green-White Polo T-Shirt</h3>
-<p>₹799</p>
-<a class="btn" href="https://wa.me/919592858435?text=Hello%20Sardar%20Hub%2C%20mujhe%20Green%20Polo%20T-Shirt%20chahiye">Buy on WhatsApp</a>
+<div class="filterbar">
+<span>⇋ FILTER</span>
+<span>↑↓ SORT BY</span>
+<span>▦ ▦</span>
 </div>
 
-<div class="card">
-<img src="tshirt.jpg">
-<h3>Purple Formal Shirt</h3>
-<p>₹999</p>
-<a class="btn" href="https://wa.me/919592858435?text=Hello%20Sardar%20Hub%2C%20mujhe%20Purple%20Shirt%20chahiye">Buy on WhatsApp</a>
+<div class="grid" id="products"></div>
+
+<a class="whatsapp" href="https://wa.me/919592858435">💬</a>
+
+<div class="bottomnav">
+<span>⌂<br>Home</span><span>🔍<br>Search</span><span>☰<br>Menu</span><span>👤<br>Account</span><span>🛒<br>Cart</span>
 </div>
 
+<!-- PRODUCT DETAIL -->
+<div class="detail" id="detail">
+<div class="back" onclick="closeDetail()">← Back</div>
+<img id="dImg" src="">
+<div class="detail-body">
+<h2 id="dName"></h2>
+<p style="margin:10px 0;"><span id="dOld" class="old"></span> <b id="dPrice"></b> <span id="dOff" class="off"></span></p>
+<p style="color:#666;font-size:14px;line-height:20px;">Premium fabric, perfect fitting. Cash on Delivery available in Moga & All India delivery.</p>
+<div class="qty"><button onclick="changeQty(-1)">-</button><span id="qty">1</span><button onclick="changeQty(1)">+</button></div>
+<button class="addcart" onclick="addToCart()">ADD TO CART</button>
+<button class="buynow" onclick="buyNow()">BUY IT NOW</button>
+</div>
 </div>
 
-<h2 class="section-title">🧥 JACKETS</h2>
-<div class="grid">
-
-<div class="card">
-<img src="jacket.jpg">
-<h3>Brown Suede Jacket Combo</h3>
-<p>₹2,499</p>
-<a class="btn" href="https://wa.me/919592858435?text=Hello%20Sardar%20Hub%2C%20mujhe%20Brown%20Jacket%20Combo%20chahiye">Buy on WhatsApp</a>
-</div>
-
-<div class="card">
-<img src="jacket.jpg">
-<h3>Beige Zip Sweater Combo</h3>
-<p>₹1,999</p>
-<a class="btn" href="https://wa.me/919592858435?text=Hello%20Sardar%20Hub%2C%20mujhe%20Beige%20Sweater%20Combo%20chahiye">Buy on WhatsApp</a>
-</div>
-
-</div>
-
-<h2 class="section-title">👖 BOTTOM & JEANS</h2>
-<div class="grid">
-
-<div class="card">
-<img src="bottom.jpg">
-<h3>Cream Straight Fit Pant</h3>
-<p>₹1,099</p>
-<a class="btn" href="https://wa.me/919592858435?text=Hello%20Sardar%20Hub%2C%20mujhe%20Cream%20Pant%20chahiye">Buy on WhatsApp</a>
-</div>
-
-<div class="card">
-<img src="bottom-jeans.jpg">
-<h3>Blue Slim Fit Jeans</h3>
-<p>₹1,199</p>
-<a class="btn" href="https://wa.me/919592858435?text=Hello%20Sardar%20Hub%2C%20mujhe%20Blue%20Jeans%20chahiye">Buy on WhatsApp</a>
-</div>
-
-</div>
-
-<h2 class="section-title">⌚ ACCESSORIES</h2>
-<div class="grid">
-
-<div class="card">
-<img src="accessories.jpg">
-<h3>Premium Watch & Accessories</h3>
-<p>₹499</p>
-<a class="btn" href="https://wa.me/919592858435?text=Hello%20Sardar%20Hub%2C%20mujhe%20Accessories%20chahiye">Buy on WhatsApp</a>
-</div>
-
-</div>
-
-<div class="footer">
-<h3>THE SARDAR HUB</h3>
-<p>Order on WhatsApp - 95928 58435</p>
-<p>Moga, Punjab</p>
-</div>
-
+<script>
+let products=[
+{name:"Green-White Polo T-Shirt",img:"shirt-tshirt.jpg",old:1599,price:799,off:"50%"},
+{name:"Purple Formal Shirt",img:"shirt-tshirt.jpg",old:1999,price:999,off:"50%"},
+{name:"Brown Suede Jacket Combo",img:"jacket.jpg",old:4999,price:2499,off:"50%"},
+{name:"Beige Zip Sweater Combo",img:"jacket.jpg",old:3999,price:1999,off:"50%"},
+{name:"Cream Straight Fit Pant",img:"bottom-jeans.jpg",old:2199,price:1099,off:"50%"},
+{name:"Blue Slim Fit Jeans",img:"bottom-jeans.jpg",old:2399,price:1199,off:"50%"},
+];
+let cart=0, qty=1, current=null;
+let grid=document.getElementById("products");
+products.forEach((p,i)=>{
+grid.innerHTML+=`<div class="card" onclick="openDetail(${i})"><img src="${p.img}"><h4>${p.name}</h4><div class="colors"><div class="dot" style="background:#8a6d3b"></div><div class="dot" style="background:#111"></div><div class="dot" style="background:#ddd"></div></div><div class="price"><span class="old">₹${p.old}</span> <b>₹${p.price}</b> <span class="off">${p.off}</span></div></div>`;
+});
+function openDetail(i){
+current=products[i]; qty=1; document.getElementById("qty").innerText=1;
+document.getElementById("dImg").src=current.img;
+document.getElementById("dName").innerText=current.name;
+document.getElementById("dOld").innerText="₹"+current.old;
+document.getElementById("dPrice").innerText="₹"+current.price;
+document.getElementById("dOff").innerText=current.off;
+document.getElementById("detail").style.display="block";
+window.scrollTo(0,0);
+}
+function closeDetail(){document.getElementById("detail").style.display="none";}
+function changeQty(n){qty=Math.max(1,qty+n);document.getElementById("qty").innerText=qty;}
+function addToCart(){cart+=qty;document.getElementById("cartCount").innerText=cart;alert("Added to Cart! Total: "+cart);}
+function buyNow(){let msg="Hello Sardar Hub, mujhe "+current.name+" chahiye. Qty: "+qty+" Price: Rs."+current.price;window.open("https://wa.me/919592858435?text="+encodeURIComponent(msg));}
+</script>
 </body>
 </html>
