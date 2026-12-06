@@ -8,16 +8,26 @@
 body{background:#f7f2e7}
 .header{background:#111;color:white;display:flex;justify-content:space-between;padding:14px 15px;position:sticky;top:0;z-index:20}
 .logo{font-weight:900}.logo span{color:#C9A227}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
-.card{background:white;border-radius:12px;overflow:hidden}
-.card img{width:100%;height:300px;object-fit:contain}
+.filter-row{display:flex;gap:8px;padding:12px;overflow-x:auto;background:white}
+.filter-row button{padding:8px 16px;border:1px solid #111;border-radius:20px;background:white;white-space:nowrap;font-weight:bold}
+.filter-row button.active{background:#111;color:#C9A227}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;padding-bottom:90px}
+.card{background:white;border-radius:12px;overflow:hidden;position:relative}
+.card img{width:100%;height:300px;object-fit:contain;background:white}
+.wish{position:absolute;top:8px;right:8px;background:white;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .card-body{padding:10px}
 .orderbtn{background:#111;color:#C9A227;width:100%;padding:10px;border:none;border-radius:8px;margin-top:8px;font-weight:bold}
+.whatsapp{position:fixed;bottom:75px;right:15px;background:#25D366;color:white;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:99;text-decoration:none}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#111;color:white;display:flex;justify-content:space-around;padding:12px;z-index:30}
+.bottomnav div{text-align:center;font-size:11px;cursor:pointer;padding:5px}
+.bottomnav div.active{color:#C9A227}
+.popup{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:white;z-index:100;padding:20px;overflow-y:auto}
+.popup input{width:100%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:8px}
+.popup button{background:#111;color:#C9A227;padding:12px;width:100%;border:none;border-radius:8px;font-weight:bold;margin-top:10px}
 .detail{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:white;z-index:100;overflow-y:auto;padding-bottom:80px}
 .detail img{width:100%;height:400px;object-fit:contain;background:#f7f2e7}
 .detail-body{padding:15px}
 .desc-box{background:#f7f2e7;padding:12px;border-radius:10px;margin:12px 0;font-size:14px;line-height:22px}
-.desc-box b{color:#111}
 .sizes{display:flex;gap:8px;margin:10px 0}
 .sizes button{width:45px;height:45px;border:1px solid #111;background:white;border-radius:50%;font-weight:bold}
 .sizes button.sel{background:#111;color:#C9A227}
@@ -29,102 +39,118 @@ body{background:#f7f2e7}
 </style>
 </head>
 <body>
-<div class="header"><span>☰</span><div class="logo">THE <span>SARDAR</span> HUB</div><span>🛒 <span id="cartCount">0</span></span></div>
+
+<div style="background:#C9A227;text-align:center;padding:8px;font-size:12px;font-weight:bold">✦ SARDAR HUB GOLD - FREE DELIVERY ABOVE ₹999 ✦</div>
+<div class="header"><span onclick="goHome()">☰</span><div class="logo">THE <span>SARDAR</span> HUB</div><span>🔍 ❤️ 🛒 <span id="cartCount">0</span></span></div>
+
+<div class="filter-row">
+<button class="active" onclick="filterCat('all',this)">All</button>
+<button onclick="filterCat('shirt',this)">Shirt & T-Shirt</button>
+<button onclick="filterCat('jacket',this)">Jackets</button>
+<button onclick="filterCat('bottom',this)">Bottom & Jeans</button>
+<button onclick="filterCat('access',this)">Accessories</button>
+</div>
+<div style="padding:0 15px;font-size:13px">Showing <b id="count">6</b> Products</div>
 <div class="grid" id="products"></div>
 
+<a class="whatsapp" href="https://wa.me/919592858435">💬</a>
+
+<!-- BOTTOM NAV - AB SAB CHALEGA -->
+<div class="bottomnav">
+<div onclick="goHome()">⌂<br>HOME</div>
+<div onclick="openSearch()">🔍<br>SEARCH</div>
+<div onclick="openWishlist()">❤️<br>WISHLIST<br><span id="wishCount">0</span></div>
+<div onclick="openBag()">🛒<br>BAG<br><span id="bagCount2">0</span></div>
+<div onclick="openAccount()">👤<br>ACCOUNT</div>
+</div>
+
+<!-- SEARCH POPUP -->
+<div class="popup" id="searchPopup">
+<div onclick="closePopup('searchPopup')">← Back</div>
+<h2 style="margin-top:15px">Search Kapda</h2>
+<input id="searchInput" placeholder="Shirt, Jacket, Jeans likho..." onkeyup="doSearch()">
+<div id="searchResult"></div>
+</div>
+
+<!-- WISHLIST POPUP -->
+<div class="popup" id="wishPopup">
+<div onclick="closePopup('wishPopup')">← Back</div>
+<h2 style="margin-top:15px">My Wishlist ❤️</h2>
+<div id="wishList"></div>
+</div>
+
+<!-- BAG POPUP -->
+<div class="popup" id="bagPopup">
+<div onclick="closePopup('bagPopup')">← Back</div>
+<h2 style="margin-top:15px">My Bag 🛒</h2>
+<div id="bagList"></div>
+<button onclick="checkout()">CHECKOUT ON WHATSAPP</button>
+</div>
+
+<!-- ACCOUNT POPUP -->
+<div class="popup" id="accPopup">
+<div onclick="closePopup('accPopup')">← Back</div>
+<h2 style="margin-top:15px">My Account 👤</h2>
+<p style="color:#666;font-size:14px">Apna naam aur number daalo, order track karne ke liye.</p>
+<input placeholder="Apna Naam">
+<input placeholder="Mobile Number">
+<input placeholder="Address - Ludhiana / Moga">
+<button onclick="alert('Account Save Ho Gaya!');closePopup('accPopup')">SAVE ACCOUNT</button>
+<button style="background:white;color:#111;border:1px solid #111" onclick="closePopup('accPopup')">CANCEL</button>
+</div>
+
+<!-- DETAIL -->
 <div class="detail" id="detail">
 <div style="padding:12px" onclick="closeDetail()">← Back</div>
 <img id="dImg" src="">
 <div class="detail-body">
 <h2 id="dName"></h2>
-<p style="margin:8px 0"><span id="dOld" style="text-decoration:line-through;color:#999"></span> <b id="dPrice"></b> <span id="dOff" style="color:green"></span></p>
-
-<!-- YAHAN DESCRIPTION AAYEGI -->
+<p><span id="dOld" style="text-decoration:line-through;color:#999"></span> <b id="dPrice"></b> <span id="dOff" style="color:green"></span></p>
 <div class="desc-box" id="dDesc"></div>
-<div class="desc-box">
-<b>✓ Fabric:</b> <span id="dFabric"></span><br>
-<b>✓ Fit:</b> <span id="dFit"></span><br>
-<b>✓ Wash Care:</b> Machine Wash Cold<br>
-<b>✓ Delivery:</b> Ludhiana me Same Day, All India 3-5 Days<br>
-<b>✓ Return:</b> 7 Days Easy Exchange
-</div>
-
 <p>Select Size:</p>
 <div class="sizes"><button onclick="selSize(this)">M</button><button onclick="selSize(this)">L</button><button onclick="selSize(this)">XL</button><button onclick="selSize(this)">XXL</button></div>
 <div class="qtybox"><button onclick="changeQty(-1)">-</button><span id="qty">1</span><button onclick="changeQty(1)">+</button></div>
 <button class="addcart" onclick="addToCart()">ADD TO BAG</button>
-<button class="buynow" onclick="buyNow()">ORDER NOW ON WHATSAPP</button>
+<button class="buynow" onclick="buyNow()">ORDER NOW</button>
 </div>
 </div>
 
 <script>
 let products=[
-{
-name:"Green-White Polo T-Shirt",
-img:"shirt-tshirt.jpg", old:1599, price:799, off:"50% OFF",
-desc:"Premium polo t-shirt, summer ke liye best. Halka kapda, paseena nahi aayega.",
-fabric:"100% Cotton",
-fit:"Regular Fit"
-},
-{
-name:"Purple Formal Shirt",
-img:"shirt-tshirt.jpg", old:1999, price:999, off:"50% OFF",
-desc:"Party aur office dono ke liye perfect formal shirt. Shine wala premium fabric.",
-fabric:"Cotton Blend",
-fit:"Slim Fit"
-},
-{
-name:"Brown Suede Jacket Combo",
-img:"jacket.jpg", old:4999, price:2499, off:"50% OFF",
-desc:"Winter ka king combo. Jacket + Sweater dono milega. Bilkul garam aur stylish.",
-fabric:"Suede + Wool",
-fit:"Regular Fit"
-},
-{
-name:"Beige Zip Sweater Combo",
-img:"jacket.jpg", old:3999, price:1999, off:"50% OFF",
-desc:"Beige colour ka premium zip sweater. Thand me bhi style full rahega.",
-fabric:"Wool Blend",
-fit:"Regular Fit"
-},
-{
-name:"Cream Straight Fit Pant",
-img:"bottom-jeans.jpg", old:2199, price:1099, off:"50% OFF",
-desc:"Cream colour ki premium pant. Formal aur casual dono me chalegi.",
-fabric:"Cotton Flex",
-fit:"Straight Fit"
-},
-{
-name:"Blue Slim Fit Jeans",
-img:"bottom-jeans.jpg", old:2399, price:1199, off:"50% OFF",
-desc:"Dark blue jeans, stretchable fabric. Baithne-uthne me full comfortable.",
-fabric:"Denim Stretch",
-fit:"Slim Fit"
-},
+{name:"Green-White Polo T-Shirt",cat:"shirt",img:"shirt-tshirt.jpg",old:1599,price:799,off:"50% OFF",desc:"Premium polo t-shirt, summer ke liye best. 100% Cotton, Regular Fit."},
+{name:"Purple Formal Shirt",cat:"shirt",img:"shirt-tshirt.jpg",old:1999,price:999,off:"50% OFF",desc:"Party aur office ke liye perfect formal shirt. Cotton Blend, Slim Fit."},
+{name:"Brown Suede Jacket Combo",cat:"jacket",img:"jacket.jpg",old:4999,price:2499,off:"50% OFF",desc:"Winter ka king combo. Jacket + Sweater. Suede + Wool, Garam aur Stylish."},
+{name:"Beige Zip Sweater Combo",cat:"jacket",img:"jacket.jpg",old:3999,price:1999,off:"50% OFF",desc:"Beige premium zip sweater. Wool Blend, Regular Fit."},
+{name:"Cream Straight Fit Pant",cat:"bottom",img:"bottom-jeans.jpg",old:2199,price:1099,off:"50% OFF",desc:"Cream premium pant. Cotton Flex, Straight Fit."},
+{name:"Blue Slim Fit Jeans",cat:"bottom",img:"bottom-jeans.jpg",old:2399,price:1199,off:"50% OFF",desc:"Dark blue jeans, stretchable. Denim Stretch, Slim Fit."},
 ];
-
-let cart=0, qty=1, current=null, selectedSize="L";
-let grid=document.getElementById("products");
-products.forEach((p,i)=>{
-grid.innerHTML+=`<div class="card"><img src="${p.img}" onclick="openDetail(${i})"><div class="card-body"><h4>${p.name}</h4><p>₹${p.price} <span style="text-decoration:line-through;color:#999">₹${p.old}</span> <span style="color:green">${p.off}</span></p><button class="orderbtn" onclick="openDetail(${i})">VIEW DETAILS</button></div></div>`;
+let cart=[], wishlist=[], qty=1, current=null, selectedSize="L";
+function render(list){
+let grid=document.getElementById("products"); grid.innerHTML="";
+document.getElementById("count").innerText=list.length;
+list.forEach((p)=>{
+let idx=products.indexOf(p);
+let heart=wishlist.includes(idx)?'❤️':'🤍';
+grid.innerHTML+=`<div class="card"><span class="wish" onclick="toggleWish(${idx},this)">${heart}</span><img src="${p.img}" onclick="openDetail(${idx})"><div class="card-body"><h4>${p.name}</h4><p>₹${p.price} <span style="text-decoration:line-through;color:#999">₹${p.old}</span> <span style="color:green">${p.off}</span></p><button class="orderbtn" onclick="openDetail(${idx})">ORDER NOW</button></div></div>`;
 });
-function openDetail(i){
-current=products[i]; qty=1; document.getElementById("qty").innerText=1;
-document.getElementById("dImg").src=current.img;
-document.getElementById("dName").innerText=current.name;
-document.getElementById("dOld").innerText="₹"+current.old;
-document.getElementById("dPrice").innerText="₹"+current.price;
-document.getElementById("dOff").innerText=current.off;
-document.getElementById("dDesc").innerText=current.desc;
-document.getElementById("dFabric").innerText=current.fabric;
-document.getElementById("dFit").innerText=current.fit;
-document.getElementById("detail").style.display="block";
 }
+render(products);
+function filterCat(cat,btn){document.querySelectorAll('.filter-row button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); if(cat=='all') render(products); else render(products.filter(p=>p.cat==cat));}
+function goHome(){window.scrollTo(0,0); render(products); alert("Home pe aa gaye!");}
+function openSearch(){document.getElementById("searchPopup").style.display="block"; document.getElementById("searchResult").innerHTML=""; }
+function doSearch(){let q=document.getElementById("searchInput").value.toLowerCase(); let res=products.filter(p=>p.name.toLowerCase().includes(q)); let div=document.getElementById("searchResult"); div.innerHTML=""; res.forEach(p=>{div.innerHTML+=`<div style="border:1px solid #ddd;padding:10px;margin:10px 0;border-radius:8px" onclick="closePopup('searchPopup');openDetail(${products.indexOf(p)})"><b>${p.name}</b><br>₹${p.price} - ${p.off}</div>`}); if(res.length==0) div.innerHTML="Kuch nahi mila, dusra naam try karo";}
+function toggleWish(idx,el){if(wishlist.includes(idx)){wishlist=wishlist.filter(x=>x!=idx); el.innerText='🤍';} else {wishlist.push(idx); el.innerText='❤️'; alert("Wishlist me add ho gaya!");} document.getElementById("wishCount").innerText=wishlist.length;}
+function openWishlist(){document.getElementById("wishPopup").style.display="block"; let div=document.getElementById("wishList"); div.innerHTML=""; if(wishlist.length==0) div.innerHTML="<p>Abhi wishlist khali hai. Dil ❤️ dabao to yahan aayega.</p>"; wishlist.forEach(idx=>{let p=products[idx]; div.innerHTML+=`<div style="border:1px solid #ddd;padding:10px;margin:10px 0;border-radius:8px"><b>${p.name}</b><br>₹${p.price} <button style="background:#111;color:#C9A227;padding:6px 12px;border:none;border-radius:6px;margin-top:5px" onclick="closePopup('wishPopup');openDetail(${idx})">VIEW</button></div>`});}
+function openBag(){document.getElementById("bagPopup").style.display="block"; let div=document.getElementById("bagList"); div.innerHTML=""; if(cart.length==0) div.innerHTML="<p>Bag khali hai. ADD TO BAG dabao.</p>"; let total=0; cart.forEach(c=>{total+=c.price*c.qty; div.innerHTML+=`<div style="border:1px solid #ddd;padding:10px;margin:10px 0;border-radius:8px"><b>${c.name}</b> - Size ${c.size} x ${c.qty}<br>₹${c.price*c.qty}</div>`}); if(cart.length>0) div.innerHTML+=`<h3>Total: ₹${total}</h3>`;}
+function openAccount(){document.getElementById("accPopup").style.display="block";}
+function closePopup(id){document.getElementById(id).style.display="none";}
+function openDetail(i){current=products[i]; qty=1; document.getElementById("qty").innerText=1; document.getElementById("dImg").src=current.img; document.getElementById("dName").innerText=current.name; document.getElementById("dOld").innerText="₹"+current.old; document.getElementById("dPrice").innerText="₹"+current.price; document.getElementById("dOff").innerText=current.off; document.getElementById("dDesc").innerText=current.desc; document.getElementById("detail").style.display="block";}
 function closeDetail(){document.getElementById("detail").style.display="none";}
 function selSize(el){document.querySelectorAll('.sizes button').forEach(b=>b.classList.remove('sel')); el.classList.add('sel'); selectedSize=el.innerText;}
 function changeQty(n){qty=Math.max(1,qty+n);document.getElementById("qty").innerText=qty;}
-function addToCart(){cart+=qty;document.getElementById("cartCount").innerText=cart;alert("Added! Size: "+selectedSize);}
-function buyNow(){let msg="Hello Sardar Hub, mujhe "+current.name+" chahiye. Size: "+selectedSize+" Qty: "+qty;window.open("https://wa.me/919592858435?text="+encodeURIComponent(msg));}
+function addToCart(){cart.push({name:current.name,price:current.price,qty:qty,size:selectedSize}); document.getElementById("cartCount").innerText=cart.length; document.getElementById("bagCount2").innerText=cart.length; alert("Bag me add ho gaya!"); closeDetail();}
+function buyNow(){let msg="Hello Sardar Hub, mujhe "+current.name+" chahiye. Size: "+selectedSize+" Qty: "+qty; window.open("https://wa.me/919592858435?text="+encodeURIComponent(msg));}
+function checkout(){if(cart.length==0){alert("Bag khali hai");return;} let msg="Hello, mujhe order karna hai:\n"; cart.forEach(c=>{msg+=c.name+" Size "+c.size+" x "+c.qty+" = ₹"+(c.price*c.qty)+"\n"}); window.open("https://wa.me/919592858435?text="+encodeURIComponent(msg));}
 </script>
 </body>
 </html>
