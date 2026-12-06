@@ -3,87 +3,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THE SARDAR HUB</title>
+<title>THE SARDAR HUB - Apna Style</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-.topbar{background:#111;color:white;text-align:center;padding:8px;font-size:12px}
-.header{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;background:white;position:sticky;top:0;z-index:10;border-bottom:1px solid #eee}
-.header b{font-size:20px;letter-spacing:1px}
-.filterbar{display:flex;justify-content:space-between;padding:12px 15px;font-size:13px;border-bottom:1px solid #eee;background:white}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
-.card{background:white;cursor:pointer}
-.card img{width:100%;height:320px;object-fit:contain;background:#f2f2f2}
-.card h4{font-size:14px;font-weight:400;margin:8px 0 2px}
-.price{font-size:14px}
+body{background:#f7f2e7}
+.topbar{background:#C9A227;color:#111;text-align:center;padding:8px;font-size:12px;font-weight:bold;letter-spacing:1px}
+.header{background:#111;color:white;display:flex;justify-content:space-between;align-items:center;padding:14px 15px;position:sticky;top:0;z-index:20}
+.logo{font-size:19px;font-weight:900;letter-spacing:1px}
+.logo span{color:#C9A227}
+.icons{font-size:20px}
+.filter-row{display:flex;gap:8px;padding:12px;overflow-x:auto;background:white;border-bottom:1px solid #ddd}
+.filter-row button{padding:8px 16px;border:1px solid #111;border-radius:20px;background:white;white-space:nowrap;font-weight:bold}
+.filter-row button.active{background:#111;color:#C9A227}
+.sort-row{display:flex;justify-content:space-between;padding:10px 15px;font-size:13px;color:#555}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px 80px}
+.card{background:white;border-radius:12px;overflow:hidden;position:relative}
+.card img{width:100%;height:300px;object-fit:contain;background:#fff}
+.wish{position:absolute;top:8px;right:8px;background:white;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px}
+.card-body{padding:10px}
+.card-body h4{font-size:14px;font-weight:600}
+.brand{font-size:11px;color:#888;margin:2px 0}
+.price{font-size:14px;margin-top:4px}
 .old{color:#999;text-decoration:line-through;font-size:12px}
-.off{color:#d00;font-size:12px}
-.colors{display:flex;gap:5px;margin:6px 0}
-.dot{width:18px;height:18px;border:1px solid #000}
-.whatsapp{position:fixed;bottom:80px;right:15px;background:#2f5bff;color:white;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:99;text-decoration:none}
-.bottomnav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #eee;z-index:10}
-.bottomnav span{font-size:12px;text-align:center}
+.off{color:green;font-size:12px;font-weight:bold}
+.orderbtn{background:#111;color:#C9A227;width:100%;padding:10px;border:none;border-radius:8px;margin-top:8px;font-weight:bold;letter-spacing:1px}
+.whatsapp{position:fixed;bottom:75px;right:15px;background:#25D366;color:white;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:99;text-decoration:none;box-shadow:0 4px 10px rgba(0,0,0,0.3)}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#111;color:white;display:flex;justify-content:space-around;padding:12px;z-index:20}
+.bottomnav span{font-size:11px;text-align:center}
 .detail{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:white;z-index:100;overflow-y:auto;padding-bottom:80px}
-.detail img{width:100%;height:450px;object-fit:contain;background:#f2f2f2}
+.detail img{width:100%;height:430px;object-fit:contain;background:#f7f2e7}
 .detail-body{padding:15px}
-.qty{display:flex;align-items:center;border:1px solid #000;width:110px;margin:15px 0}
-.qty button{width:35px;height:40px;background:white;border:none;font-size:20px}
-.qty span{flex:1;text-align:center}
-.addcart{border:1px solid #000;background:white;padding:15px;text-align:center;width:100%;margin-bottom:10px;font-weight:bold}
-.buynow{background:#111;color:white;padding:15px;text-align:center;width:100%;font-weight:bold;border:none}
-.back{padding:12px;font-size:18px}
+.sizes{display:flex;gap:8px;margin:12px 0}
+.sizes button{width:45px;height:45px;border:1px solid #111;background:white;border-radius:50%;font-weight:bold}
+.sizes button.sel{background:#111;color:#C9A227}
+.qtybox{display:flex;align-items:center;border:1px solid #111;width:110px;margin:10px 0}
+.qtybox button{width:35px;height:40px;background:white;border:none;font-size:20px}
+.qtybox span{flex:1;text-align:center}
+.addcart{border:1px solid #111;background:white;padding:15px;width:100%;font-weight:bold;margin-bottom:10px}
+.buynow{background:#C9A227;color:#111;padding:15px;width:100%;font-weight:900;border:none}
 </style>
 </head>
 <body>
 
-<div class="topbar">FREE SHIPPING ON ORDERS ABOVE ₹999</div>
-<div class="header"><span>☰</span><b>THE SARDAR HUB</b><span>🔍 🛒 <span id="cartCount">0</span></span></div>
-<div style="text-align:center;padding:10px;color:#555;font-size:14px;">Showing 6 Products</div>
-<div class="filterbar"><span>⇋ FILTER</span><span>↑↓ SORT BY</span><span>▦ ▦</span></div>
+<div class="topbar">✦ SARDAR HUB GOLD - FREE DELIVERY ABOVE ₹999 ✦</div>
+<div class="header"><span>☰</span><div class="logo">THE <span>SARDAR</span> HUB</div><span class="icons">🔍 ❤️ 🛒 <span id="cartCount">0</span></span></div>
+
+<div class="filter-row">
+<button class="active" onclick="filterCat('all',this)">All</button>
+<button onclick="filterCat('shirt',this)">Shirt & T-Shirt</button>
+<button onclick="filterCat('jacket',this)">Jackets</button>
+<button onclick="filterCat('bottom',this)">Bottom & Jeans</button>
+<button onclick="filterCat('access',this)">Accessories</button>
+</div>
+
+<div class="sort-row"><span>Showing <b id="count">6</b> Products</span><span>Sort: <b>Discount ▼</b></span></div>
+
 <div class="grid" id="products"></div>
+
 <a class="whatsapp" href="https://wa.me/919592858435">💬</a>
-<div class="bottomnav"><span>⌂<br>Home</span><span>🔍<br>Search</span><span>☰<br>Menu</span><span>👤<br>Account</span><span>🛒<br>Cart</span></div>
+<div class="bottomnav"><span>⌂<br>HOME</span><span>🔍<br>SEARCH</span><span>❤️<br>WISHLIST</span><span>🛒<br>BAG</span><span>👤<br>ACCOUNT</span></div>
 
 <div class="detail" id="detail">
-<div class="back" onclick="closeDetail()">← Back</div>
+<div style="padding:12px" onclick="closeDetail()">← Back</div>
 <img id="dImg" src="">
 <div class="detail-body">
+<p style="font-size:12px;color:#888">THE SARDAR HUB • PREMIUM</p>
 <h2 id="dName"></h2>
-<p style="margin:10px 0;"><span id="dOld" class="old"></span> <b id="dPrice"></b> <span id="dOff" class="off"></span></p>
-<p style="color:#666;font-size:14px;line-height:20px;">Premium fabric, perfect fitting. Cash on Delivery available in Ludhiana & All India delivery.</p>
-<div class="qty"><button onclick="changeQty(-1)">-</button><span id="qty">1</span><button onclick="changeQty(1)">+</button></div>
-<button class="addcart" onclick="addToCart()">ADD TO CART</button>
-<button class="buynow" onclick="buyNow()">BUY IT NOW</button>
+<p style="margin:8px 0"><span id="dOld" class="old"></span> <b id="dPrice"></b> <span id="dOff" class="off"></span> <span style="color:green;font-size:12px">Inclusive of all taxes</span></p>
+<p style="font-size:13px;color:#555">Select Size:</p>
+<div class="sizes"><button onclick="selSize(this)">M</button><button onclick="selSize(this)">L</button><button onclick="selSize(this)">XL</button><button onclick="selSize(this)">XXL</button></div>
+<p style="font-size:13px">Quantity:</p>
+<div class="qtybox"><button onclick="changeQty(-1)">-</button><span id="qty">1</span><button onclick="changeQty(1)">+</button></div>
+<button class="addcart" onclick="addToCart()">ADD TO BAG</button>
+<button class="buynow" onclick="buyNow()">ORDER NOW</button>
+<p style="font-size:12px;color:#666;margin-top:12px">✓ Cash on Delivery Available<br>✓ 7 Days Easy Exchange<br>✓ Moga Se All India Delivery</p>
 </div>
 </div>
 
 <script>
 let products=[
-{name:"Green-White Polo T-Shirt",img:"shirt-tshirt.jpg",old:1599,price:799,off:"50%"},
-{name:"Purple Formal Shirt",img:"shirt-tshirt.jpg",old:1999,price:999,off:"50%"},
-{name:"Brown Suede Jacket Combo",img:"jacket.jpg",old:4999,price:2499,off:"50%"},
-{name:"Beige Zip Sweater Combo",img:"jacket.jpg",old:3999,price:1999,off:"50%"},
-{name:"Cream Straight Fit Pant",img:"bottom-jeans.jpg",old:2199,price:1099,off:"50%"},
-{name:"Blue Slim Fit Jeans",img:"bottom-jeans.jpg",old:2399,price:1199,off:"50%"},
+{name:"Green-White Polo T-Shirt",cat:"shirt",img:"shirt-tshirt.jpg",old:1599,price:799,off:"50% OFF"},
+{name:"Purple Formal Shirt",cat:"shirt",img:"shirt-tshirt.jpg",old:1999,price:999,off:"50% OFF"},
+{name:"Brown Suede Jacket Combo",cat:"jacket",img:"jacket.jpg",old:4999,price:2499,off:"50% OFF"},
+{name:"Beige Zip Sweater Combo",cat:"jacket",img:"jacket.jpg",old:3999,price:1999,off:"50% OFF"},
+{name:"Cream Straight Fit Pant",cat:"bottom",img:"bottom-jeans.jpg",old:2199,price:1099,off:"50% OFF"},
+{name:"Blue Slim Fit Jeans",cat:"bottom",img:"bottom-jeans.jpg",old:2399,price:1199,off:"50% OFF"},
 ];
-let cart=0, qty=1, current=null;
-let grid=document.getElementById("products");
-products.forEach((p,i)=>{
-grid.innerHTML+=`<div class="card" onclick="openDetail(${i})"><img src="${p.img}"><h4>${p.name}</h4><div class="colors"><div class="dot" style="background:#8a6d3b"></div><div class="dot" style="background:#111"></div><div class="dot" style="background:#ddd"></div></div><div class="price"><span class="old">₹${p.old}</span> <b>₹${p.price}</b> <span class="off">${p.off}</span></div></div>`;
+let cart=0, qty=1, current=null, selectedSize="L";
+function render(list){
+let grid=document.getElementById("products"); grid.innerHTML="";
+document.getElementById("count").innerText=list.length;
+list.forEach((p)=>{
+let idx=products.indexOf(p);
+grid.innerHTML+=`<div class="card"><span class="wish" onclick="this.innerText=this.innerText=='🤍'?'❤️':'🤍'">🤍</span><img src="${p.img}" onclick="openDetail(${idx})"><div class="card-body"><p class="brand">SARDAR HUB PREMIUM</p><h4>${p.name}</h4><div class="price"><span class="old">₹${p.old}</span> <b>₹${p.price}</b> <span class="off">${p.off}</span></div><button class="orderbtn" onclick="openDetail(${idx})">ORDER NOW</button></div></div>`;
 });
-function openDetail(i){
-current=products[i]; qty=1; document.getElementById("qty").innerText=1;
-document.getElementById("dImg").src=current.img;
-document.getElementById("dName").innerText=current.name;
-document.getElementById("dOld").innerText="₹"+current.old;
-document.getElementById("dPrice").innerText="₹"+current.price;
-document.getElementById("dOff").innerText=current.off;
-document.getElementById("detail").style.display="block";
-window.scrollTo(0,0);
 }
+render(products);
+function filterCat(cat,btn){
+document.querySelectorAll('.filter-row button').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
+if(cat=='all') render(products); else render(products.filter(p=>p.cat==cat));
+}
+function openDetail(i){current=products[i]; qty=1; document.getElementById("qty").innerText=1; document.getElementById("dImg").src=current.img; document.getElementById("dName").innerText=current.name; document.getElementById("dOld").innerText="₹"+current.old; document.getElementById("dPrice").innerText="₹"+current.price; document.getElementById("dOff").innerText=current.off; document.getElementById("detail").style.display="block"; window.scrollTo(0,0);}
 function closeDetail(){document.getElementById("detail").style.display="none";}
+function selSize(el){document.querySelectorAll('.sizes button').forEach(b=>b.classList.remove('sel')); el.classList.add('sel'); selectedSize=el.innerText;}
 function changeQty(n){qty=Math.max(1,qty+n);document.getElementById("qty").innerText=qty;}
-function addToCart(){cart+=qty;document.getElementById("cartCount").innerText=cart;alert("Added to Cart! Total: "+cart);}
-function buyNow(){let msg="Hello Sardar Hub, mujhe "+current.name+" chahiye. Qty: "+qty+" Price: Rs."+current.price;window.open("https://wa.me/919592858435?text="+encodeURIComponent(msg));}
+function addToCart(){cart+=qty;document.getElementById("cartCount").innerText=cart;alert("Added to Bag! Size: "+selectedSize+" Qty: "+qty);}
+function buyNow(){let msg="Hello Sardar Hub, mujhe "+current.name+" chahiye. Size: "+selectedSize+" Qty: "+qty+" Price: Rs."+current.price;window.open("https://wa.me/919592858435?text="+encodeURIComponent(msg));}
 </script>
 </body>
 </html>
