@@ -6,15 +6,14 @@
 <title>THE SARDAR HUB</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-.topbar{background:#111;color:white;text-align:center;padding:8px;font-size:12px;letter-spacing:1px}
+.topbar{background:#111;color:white;text-align:center;padding:8px;font-size:12px}
 .header{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;background:white;position:sticky;top:0;z-index:10;border-bottom:1px solid #eee}
-.header b{font-size:20px;letter-spacing:2px}
-.header span{font-size:20px}
+.header b{font-size:20px;letter-spacing:1px}
 .filterbar{display:flex;justify-content:space-between;padding:12px 15px;font-size:13px;border-bottom:1px solid #eee;background:white}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
 .card{background:white;cursor:pointer}
-.card img{width:100%;height:280px;object-fit:cover}
-.card h4{font-size:14px;font-weight:400;margin:8px 0 2px;line-height:18px}
+.card img{width:100%;height:320px;object-fit:contain;background:#f2f2f2}
+.card h4{font-size:14px;font-weight:400;margin:8px 0 2px}
 .price{font-size:14px}
 .old{color:#999;text-decoration:line-through;font-size:12px}
 .off{color:#d00;font-size:12px}
@@ -24,50 +23,33 @@
 .bottomnav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #eee;z-index:10}
 .bottomnav span{font-size:12px;text-align:center}
 .detail{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:white;z-index:100;overflow-y:auto;padding-bottom:80px}
-.detail img{width:100%;height:450px;object-fit:cover}
+.detail img{width:100%;height:450px;object-fit:contain;background:#f2f2f2}
 .detail-body{padding:15px}
 .qty{display:flex;align-items:center;border:1px solid #000;width:110px;margin:15px 0}
 .qty button{width:35px;height:40px;background:white;border:none;font-size:20px}
 .qty span{flex:1;text-align:center}
-.addcart{border:1px solid #000;background:white;padding:15px;text-align:center;width:100%;margin-bottom:10px;font-weight:bold;letter-spacing:1px}
-.buynow{background:#111;color:white;padding:15px;text-align:center;width:100%;font-weight:bold;letter-spacing:1px;border:none}
+.addcart{border:1px solid #000;background:white;padding:15px;text-align:center;width:100%;margin-bottom:10px;font-weight:bold}
+.buynow{background:#111;color:white;padding:15px;text-align:center;width:100%;font-weight:bold;border:none}
 .back{padding:12px;font-size:18px}
 </style>
 </head>
 <body>
 
 <div class="topbar">FREE SHIPPING ON ORDERS ABOVE ₹999</div>
-
-<div class="header">
-<span>☰</span>
-<b>THE SARDAR HUB</b>
-<span>🔍 🛒 <span id="cartCount">0</span></span>
-</div>
-
+<div class="header"><span>☰</span><b>THE SARDAR HUB</b><span>🔍 🛒 <span id="cartCount">0</span></span></div>
 <div style="text-align:center;padding:10px;color:#555;font-size:14px;">Showing 6 Products</div>
-
-<div class="filterbar">
-<span>⇋ FILTER</span>
-<span>↑↓ SORT BY</span>
-<span>▦ ▦</span>
-</div>
-
+<div class="filterbar"><span>⇋ FILTER</span><span>↑↓ SORT BY</span><span>▦ ▦</span></div>
 <div class="grid" id="products"></div>
-
 <a class="whatsapp" href="https://wa.me/919592858435">💬</a>
+<div class="bottomnav"><span>⌂<br>Home</span><span>🔍<br>Search</span><span>☰<br>Menu</span><span>👤<br>Account</span><span>🛒<br>Cart</span></div>
 
-<div class="bottomnav">
-<span>⌂<br>Home</span><span>🔍<br>Search</span><span>☰<br>Menu</span><span>👤<br>Account</span><span>🛒<br>Cart</span>
-</div>
-
-<!-- PRODUCT DETAIL -->
 <div class="detail" id="detail">
 <div class="back" onclick="closeDetail()">← Back</div>
 <img id="dImg" src="">
 <div class="detail-body">
 <h2 id="dName"></h2>
 <p style="margin:10px 0;"><span id="dOld" class="old"></span> <b id="dPrice"></b> <span id="dOff" class="off"></span></p>
-<p style="color:#666;font-size:14px;line-height:20px;">Premium fabric, perfect fitting. Cash on Delivery available in Moga & All India delivery.</p>
+<p style="color:#666;font-size:14px;line-height:20px;">Premium fabric, perfect fitting. Cash on Delivery available in Ludhiana & All India delivery.</p>
 <div class="qty"><button onclick="changeQty(-1)">-</button><span id="qty">1</span><button onclick="changeQty(1)">+</button></div>
 <button class="addcart" onclick="addToCart()">ADD TO CART</button>
 <button class="buynow" onclick="buyNow()">BUY IT NOW</button>
